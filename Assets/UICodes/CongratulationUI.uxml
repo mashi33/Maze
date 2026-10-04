@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="project://database/Assets/UICodes/CongratulationStyle.uss" />
+    
+    <!-- Congratulation Panel එක -->
+    <ui:VisualElement name="CongratulationPanel" class="congrats-panel">
+        <ui:Label text="CONGRATULATIONS!" class="congrats-title" />
+        <ui:Label text="You successfully escaped the dark maze!" class="congrats-message" />
+        
+        <!-- අලුතින් එකතු කළ Leaderboard Label එක -->
+        <ui:Label name="LeaderboardLabel" text="Loading Ranks..." class="leaderboard-label" />
+        
+        <ui:Button text="Play Again" name="RestartButton" class="primary-btn" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,83 @@
+# =====================================
+# UNITY GENERATED FILES (HEAVY FOLDERS)
+# =====================================
+/[Ll]ibrary/
+/[Ll]ogs/
+/[Tt]emp/
+/[Oo]bj/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Bb]uild/
+/[Bb]uilds/
+/UserSettings/
+/Library/
+/Temp/
+/Logs/
+
+# =====================================
+# ASSET STORE TOOLS & PACKAGES CACHE
+# =====================================
+/[Aa]ssets/AssetStoreTools*
+
+# =====================================
+# PROJECT SETTINGS & VISUAL STUDIO FILES
+# =====================================
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.unityproj
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+*.opensdf
+
+# =====================================
+# OPERATING SYSTEM SPECIFIC FILES
+# =====================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Linux
+.directory
+*~
+
+# =====================================
+# SECURITY & SECRET FILES (CRITICAL)
+# =====================================
+# Firebase & Cloud Credentials
+*.json
+!package.json
+!unity-package.json
+google-services.json
+GoogleService-Info.plist
+*.p12
+*.keystore
+*.jks
+
+# Environment and Secret configurations
+*.env
+*.local
+secrets.json
+config.json
+private_key.pem
+credentials.json
+
+# IDE / Code Editor Secret Settings
+.vscode/
+.idea/

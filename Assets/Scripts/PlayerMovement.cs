@@ -28,10 +28,10 @@ public class PlayerMovement : MonoBehaviour
     public GameObject pressEText;
     
     [Header("Game Win UI Manager")]
-    public GameWinManager winManager; // UI Toolkit මඟින් සෑදූ GameWinManager මෙහි සම්බන්ධ කරන්න
+    public GameWinManager winManager; 
 
     [Header("Door Controller")]
-    public DoubleDoorController doubleDoorController; // DoubleDoorController මෙහි සම්බන්ධ කරන්න
+    public DoubleDoorController doubleDoorController; 
     public float doorDetectDistance = 3f;
 
     // ===== Marks System =====
@@ -58,7 +58,7 @@ public class PlayerMovement : MonoBehaviour
         if (keyCollectedText != null) keyCollectedText.SetActive(false);
         if (pressEText != null) pressEText.SetActive(false);
 
-        // GameWinManager ස්වයංක්‍රීයව සොයාගැනීම (Inspector එකෙන් දමා නැත්නම්)
+        // GameWinManager find automatically (If not add inside Inspector)
         if (winManager == null)
         {
             winManager = FindObjectOfType<GameWinManager>();
@@ -143,17 +143,17 @@ public class PlayerMovement : MonoBehaviour
                 if (pressEText != null)
                     pressEText.SetActive(false);
 
-                // දොරවල් වල Colliders අක්‍රීය කිරීම
+                // Make doors' Colliders inactive
                 Collider[] doorCols = doubleDoorController.GetComponentsInChildren<Collider>();
                 foreach (var col in doorCols)
                 {
                     col.enabled = false;
                 }
 
-                // Double Door ස්ක්‍රිප්ට් එක මඟින් දොර විවෘත කිරීම ඇරඹීම
+                // Start open the door using Double Door script
                 doubleDoorController.OpenDoor();
 
-                // දොර ඇරුණු පසු තත්පර 2කින් ජයග්‍රහණ තිරය පෙන්වීම
+                // Show win screen after 2 second(after open the door) 
                 Invoke("ShowCongratulationsAndGameOver", 2f);
             }
         }
@@ -171,7 +171,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (kb.fKey.wasPressedThisFrame)
         {
-            // 1. Collect nearby mark
+            // Collect nearby mark
             Collider[] hits = Physics.OverlapSphere(transform.position, collectDistance);
             foreach (var hit in hits)
             {
@@ -183,7 +183,7 @@ public class PlayerMovement : MonoBehaviour
                 }
             }
 
-            // 2. Place new mark
+            // Place new mark
             if (marksCount > 0 && playerCamera != null)
             {
                 Vector3 rayOrigin = playerCamera.position + playerCamera.forward * 0.6f;
@@ -211,7 +211,7 @@ public class PlayerMovement : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
 
-        // UI Toolkit මඟින් සෑදූ Victory Screen එක පෙන්වීම
+        // Show the Victory Screen made by UI Toolkit.
         if (winManager != null)
         {
             winManager.ShowVictoryScreen();

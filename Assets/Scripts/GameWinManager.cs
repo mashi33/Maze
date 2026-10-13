@@ -8,7 +8,7 @@ public class GameWinManager : MonoBehaviour
     private UIDocument uiDocument;
     private VisualElement congratsPanel;
     private Button restartButton;
-    private Label leaderboardLabel; // Ranks පෙන්වන ලේබලය
+    private Label leaderboardLabel; // Show ranks 
 
     private float gameStartTime;
 
@@ -23,7 +23,7 @@ public class GameWinManager : MonoBehaviour
 
         congratsPanel = root.Q<VisualElement>("CongratulationPanel");
         restartButton = root.Q<Button>("RestartButton");
-        leaderboardLabel = root.Q<Label>("LeaderboardLabel"); // UXML එකේ ඇති Label එක
+        leaderboardLabel = root.Q<Label>("LeaderboardLabel"); 
 
         if (congratsPanel != null)
         {
@@ -42,7 +42,7 @@ public class GameWinManager : MonoBehaviour
     {
         float totalTimeTaken = Time.time - gameStartTime;
 
-        // Local Leaderboard එකට නම සහ ගත් කාලය ඇතුළත් කිරීම
+        // Add name and spent time to local Leaderboard 
         LocalLeaderboard.AddScore(MainMenuManager.currentPlayerName, totalTimeTaken);
 
         if (congratsPanel != null)
@@ -50,7 +50,7 @@ public class GameWinManager : MonoBehaviour
             congratsPanel.style.display = DisplayStyle.Flex;
         }
 
-        // Leaderboard ලැයිස්තුව UI එකට Load කිරීම
+        // Load leaderboard list to the UI
         if (leaderboardLabel != null)
         {
             List<ScoreEntry> scores = LocalLeaderboard.GetScores();
@@ -66,7 +66,7 @@ public class GameWinManager : MonoBehaviour
 
         Time.timeScale = 0f;
         
-        // මෙතැනදී UnityEngine.Cursor ලෙස හරියටම සඳහන් කරන්න
+        
         UnityEngine.Cursor.lockState = CursorLockMode.None;
         UnityEngine.Cursor.visible = true;
     }

@@ -7,9 +7,9 @@ public class MainMenuManager : MonoBehaviour
     private UIDocument uiDocument;
     private VisualElement menuPanel;
     private Button startButton;
-    private TextField nicknameField; // අලුතින් එකතු කරන ලදී
+    private TextField nicknameField; 
 
-    public static string currentPlayerName = "Player"; // වෙනත් තැන්වලින් ලබා ගැනීමට
+    public static string currentPlayerName = "Player"; 
 
     void Start()
     {
@@ -37,11 +37,11 @@ public class MainMenuManager : MonoBehaviour
             menuPanel.style.display = DisplayStyle.Flex;
         }
 
-        // Nickname TextField එක ලබා ගැනීම
+        // Get Nickname TextField 
         nicknameField = root.Q<TextField>("NicknameField");
         if (nicknameField == null)
         {
-            Debug.LogWarning("MainMenuManager: 'NicknameField' UXML එකේ හමු නොවීය! 'Player' ලෙස නම ස්වයංක්‍රීයව භාවිතා වේ.");
+            Debug.LogWarning("MainMenuManager: 'NicknameField' Not found in UXML! Use name as 'Player' automatically.");
         }
 
         startButton = root.Q<Button>("StartButton");
@@ -61,7 +61,7 @@ public class MainMenuManager : MonoBehaviour
 
     void OnStartClicked()
     {
-        // Text field එකේ නම ලබා ගැනීම
+        // Get name of the Text field 
         if (nicknameField != null && !string.IsNullOrEmpty(nicknameField.value))
         {
             currentPlayerName = nicknameField.value;

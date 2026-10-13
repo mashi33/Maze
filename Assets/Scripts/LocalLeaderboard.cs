@@ -3,25 +3,25 @@ using System.Collections.Generic;
 
 public class LocalLeaderboard : MonoBehaviour
 {
-    private const int MaxScores = 5; // පෙන්වන උපරිම ලකුණු ගණන (Top 5)
+    private const int MaxScores = 5; // Top 5
 
-    // අලුත් ලකුණක් එකතු කිරීම සහ අනුපිළිවෙලට සැකසීම (අඩු කාලයක් ගත් අය මුලට පැමිණේ)
+    // Add new marks and correct the order (Least time spent, come top)
     public static void AddScore(string playerName, float score)
     {
         List<ScoreEntry> scores = GetScores();
 
         scores.Add(new ScoreEntry { name = playerName, score = score });
-        scores.Sort((x, y) => x.score.CompareTo(y.score)); // කුඩා කාලය (වේගයෙන් දිනූ අය) මුලට දැමීම
+        scores.Sort((x, y) => x.score.CompareTo(y.score)); // Win by min time, add first 
 
         if (scores.Count > MaxScores)
         {
-            scores.RemoveAt(scores.Count - 1); // Top 5 ට වැඩි නම් ඉවත් කිරීම
+            scores.RemoveAt(scores.Count - 1); // Less than top 5, not show
         }
 
         SaveScores(scores);
     }
 
-    // සුරැකී ඇති ලකුණු ලැයිස්තුව ලබා ගැනීම
+    // Get the saved list
     public static List<ScoreEntry> GetScores()
     {
         List<ScoreEntry> scores = new List<ScoreEntry>();

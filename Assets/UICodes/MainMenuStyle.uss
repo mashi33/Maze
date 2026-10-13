@@ -1,4 +1,4 @@
-/* සම්පූර්ණ තිරයම ආවරණය වන අඳුරු පසුබිම */
+/* Full screen dark background */
 .menu-panel {
     position: absolute;
     left: 0;
@@ -12,7 +12,7 @@
     pointer-events: auto;
 }
 
-/* ක්‍රීඩාවේ නම (Title) */
+/* Game name (Title) */
 .menu-title {
     font-size: 48px;
     color: #38BDF8; /* Glowing Blue/Cyan Color */
@@ -21,14 +21,14 @@
     letter-spacing: 3px;
 }
 
-/* උප ප්‍රධාන විස්තරය */
+
 .menu-subtitle {
     font-size: 16px;
     color: #9CA3AF; /* Gray Color */
     margin-bottom: 35px;
 }
 
-/* Start Game බටන් එක අලංකාර කිරීම */
+/* Start Game button */
 .primary-btn {
     background-color: #38BDF8;
     color: rgb(15, 23, 42);
@@ -42,10 +42,10 @@
 }
 
 .primary-btn:hover {
-    background-color: #0EA5E9; /* Mouse එක උඩින් යද්දී පාට වෙනස් වීම */
+    background-color: #0EA5E9; 
 }
 
-/* අලුතින් එකතු කළ Nickname TextField සඳහා ස්ටයිල් */
+/* Nickname TextField */
 .text-field {
     width: 280px;
     margin-bottom: 25px;

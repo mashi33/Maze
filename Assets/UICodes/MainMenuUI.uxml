@@ -1,12 +1,12 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <Style src="project://database/Assets/UICodes/MainMenuStyle.uss" />
     
-    <!-- Main Menu Panel එක -->
+    <!-- Main Menu Panel -->
     <ui:VisualElement name="MainMenuPanel" class="menu-panel">
         <ui:Label text="DARK MAZE" class="menu-title" />
         <ui:Label text="Find the key and escape the maze before time runs out!" class="menu-subtitle" />
         
-        <!-- අලුතින් එකතු කළ Nickname Text Field එක -->
+        <!-- Nickname Text Field -->
         <ui:TextField name="NicknameField" label="Enter Nickname" class="text-field" />
         
         <ui:Button text="Start Game" name="StartButton" class="primary-btn" />
